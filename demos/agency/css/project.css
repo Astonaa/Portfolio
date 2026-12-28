@@ -1,0 +1,38 @@
+/* Work page and project pages */
+.dark { background: var(--ink); color: var(--concrete); }
+.work-page { padding-top: 2rem; }
+.work-page h1 { font-size: clamp(5rem, 22vw, 20rem); }
+.lede { margin-block: 1.5rem 2.5rem; font-size: 1.1875rem; }
+.filters { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.filters .btn-line[aria-pressed="true"] { color: var(--ink); }
+.filters .btn-line[aria-pressed="true"]::before { height: 100%; background: var(--signal); }
+.count { margin-block: 1.25rem; font-weight: 600; }
+html:not(.js) .filters { display: none; }
+
+.p-head { padding: 2rem var(--gutter-r) 2.5rem var(--gutter-l); display: grid; gap: 1.25rem; }
+.p-head h1 { font-size: clamp(4.5rem, 15vw, 17rem); }
+.p-head p { font-weight: 600; }
+.p-hero img { width: 100%; }
+.p-text { display: grid; gap: 3rem; }
+.p-text h2 { font-size: clamp(2rem, 3.5vw, 3.25rem); margin-bottom: 1rem; }
+.p-text li { padding-block: .6rem; border-top: 1px solid var(--ink); }
+.p-sizes { display: grid; gap: 2rem; align-items: start; padding: 0 var(--gutter-r) var(--space) var(--gutter-l); }
+.p-sizes figure { margin: 0; }
+.p-sizes img { width: 100%; }
+.p-sizes figcaption { padding-top: .5rem; font-weight: 600; }
+.p-sizes figure + figure { width: 70%; justify-self: end; }
+.next a { display: block; text-decoration: none; padding: var(--space) var(--gutter-r) var(--space) var(--gutter-l); }
+.next span { font-weight: 600; }
+.next strong { display: block; margin-top: 1rem; font: 800 clamp(4rem, 13vw, 14rem)/.9 var(--display); font-stretch: 78%; }
+.next a:is(:hover, :focus-visible) strong { text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: .07em; }
+
+@media (min-width: 800px) {
+  .p-text { grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; }
+  .p-text section:nth-child(1) { grid-column: 1 / 5; }
+  .p-text section:nth-child(2) { grid-column: 6 / 10; }
+  .p-text section:nth-child(3) { grid-column: 6 / 12; }
+  .p-text section:nth-child(-n+2) p { font-size: 1.375rem; line-height: 1.45; }
+  .p-sizes { grid-template-columns: repeat(12, 1fr); }
+  .p-sizes figure:first-child { grid-column: 1 / 7; }
+  .p-sizes figure + figure { grid-column: 9 / 13; width: auto; margin-top: 14rem; }
+}

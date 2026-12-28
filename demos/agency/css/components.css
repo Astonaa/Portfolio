@@ -1,0 +1,26 @@
+/* Buttons. The word widens on hover: the same idea at another size. */
+.btn, .btn-line { position: relative; isolation: isolate; display: inline-flex; align-items: stretch; border: 0; border-radius: 0; padding: 0; background: none; color: inherit; cursor: pointer; text-decoration: none; transition: translate .25s cubic-bezier(.2,.8,.2,1); }
+.btn-word { display: inline-grid; justify-items: start; align-content: center; font: 800 1.6rem/1 var(--display); white-space: nowrap; }
+.btn-word, .btn-word::after { grid-area: 1 / 1; font-stretch: 78%; transition: font-stretch .3s cubic-bezier(.2,.8,.2,1); }
+.btn-word::after { content: attr(data-word); font-stretch: 96%; visibility: hidden; height: 0; }   /* reserves the wide size, so nothing shifts */
+.btn:is(:hover, :focus-visible) .btn-word, .btn-line:is(:hover, :focus-visible) .btn-word { font-stretch: 96%; }
+
+/* Primary: solid slab with a split end. Signal floods from the end. */
+.btn { min-height: 64px; }
+.btn .btn-word { background: none; color: var(--concrete); padding: 0 1.5rem; }
+.btn::before, .btn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); }
+.btn::after { background: var(--signal); transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.7,0,.2,1); }
+.btn:is(:hover, :focus-visible)::after { transform: none; }
+.btn:is(:hover, :focus-visible) .btn-word { color: var(--ink); }
+.btn-end { display: grid; place-items: center; width: 64px; background: var(--wash); color: var(--ink); transition: background-color .2s .15s; }
+.btn:is(:hover, :focus-visible) .btn-end { background: var(--signal); }
+.btn-end svg { width: 26px; height: 26px; transition: rotate .3s; }
+.btn:is(:hover, :focus-visible) .btn-end svg { rotate: -45deg; }
+
+/* Secondary: a word on a heavy bar. The bar rises to fill it. */
+.btn-line { min-height: 52px; padding: 0 .75rem 6px; }
+.btn-line::before { content: ""; position: absolute; inset: auto 0 0; height: 6px; z-index: -1; background: currentColor; transition: height .3s cubic-bezier(.7,0,.2,1), background-color .2s; }
+.btn-line:is(:hover, :focus-visible)::before { height: 100%; background: var(--signal); }
+.btn-line:is(:hover, :focus-visible) { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) { .btn, .btn-line, .btn *, .btn::after, .btn-line::before, .btn-word::after { transition: none; } }

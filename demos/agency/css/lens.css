@@ -1,0 +1,12 @@
+.lens, .lens * { pointer-events: none; }
+.lens { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 50; opacity: 0; }
+.lens.is-on { opacity: 1; }
+.lens canvas { position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; }
+.lens-ring { position: absolute; border: 1.5px solid var(--ink); border-radius: 50%; box-shadow: 0 0 0 1px var(--concrete); }
+.lens[data-state="link"] .lens-ring { border-color: var(--signal); border-width: 2.5px; background: rgb(255 59 20 / .12); }
+.lens.is-glass .lens-ring { display: none; }
+.lens-label { position: absolute; left: 0; top: 120px; white-space: nowrap; translate: -50% 0; background: var(--ink); color: var(--concrete); padding: .35rem .9rem; font: 700 1rem var(--body); visibility: hidden; }
+.lens[data-state="project"] .lens-label { visibility: visible; }
+/* The system cursor is hidden only where the working glass lens replaces it */
+.lens-hides-cursor [data-lens], .lens-hides-cursor [data-lens] * { cursor: none; }
+@media print { .lens { display: none; } }

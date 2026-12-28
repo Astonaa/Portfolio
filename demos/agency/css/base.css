@@ -1,0 +1,26 @@
+/* 1. Fonts */
+@font-face { font-family: "Bricolage"; src: url("../assets/fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "Hanken"; src: url("../assets/fonts/hanken.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* 2. Tokens */
+:root {
+  --concrete: #ECEDEE; --ink: #0B0B0C; --wash: #D9DADC; --signal: #FF3B14;
+  --display: "Bricolage", "Arial Narrow", sans-serif;
+  --body: "Hanken", system-ui, sans-serif;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px), 4vw);
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px), 4vw);
+  --space: clamp(4rem, 12vw, 11rem);
+  color-scheme: light;
+}
+
+/* 3. Base */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--concrete); color: var(--ink); font: 400 1.0625rem/1.55 var(--body); overflow-x: clip; }
+h1, h2 { font-family: var(--display); font-weight: 800; font-stretch: 78%; line-height: .86; letter-spacing: -.015em; margin: 0; }
+h2 { font-size: clamp(3rem, 9vw, 8rem); }
+p { margin: 0; max-width: 46ch; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+/* Ink ring on light surfaces, Signal on dark: Signal is only 2.55:1 on Wash */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.dark :focus-visible { outline-color: var(--signal); }

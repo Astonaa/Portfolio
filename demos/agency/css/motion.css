@@ -1,0 +1,20 @@
+/* Motion. Each job has its own mechanic. Without support or with reduced motion, everything is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Page titles: a mask travels left to right */
+  .page-head h1, .p-head h1, .work-page h1 { animation: across .7s .1s cubic-bezier(.7,0,.2,1) backwards; }
+  @keyframes across { from { clip-path: inset(-10% 100% -20% -5%); } to { clip-path: inset(-10% -5% -20% -5%); } }
+
+  /* Project billboard: the frame opens from the middle */
+  .p-hero { animation: open .8s .15s cubic-bezier(.7,0,.2,1) backwards; }
+  @keyframes open { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }
+
+  @supports (animation-timeline: view()) {
+    /* Artwork further down: uncovered from the bottom edge as it scrolls in */
+    .feature > a img, .p-sizes img { animation: uncover linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    @keyframes uncover { from { clip-path: inset(35% 0 0 0); } to { clip-path: inset(0); } }
+
+    /* The contact line and closing questions gain weight as they arrive: one line, more than one size */
+    .contact h2, .end h2, .next strong { animation: gain linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    @keyframes gain { from { font-weight: 250; } to { font-weight: 800; } }
+  }
+}

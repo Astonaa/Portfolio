@@ -1,0 +1,44 @@
+/* Services, About, Contact */
+.page-head { padding: 2rem var(--gutter-r) var(--space) var(--gutter-l); display: grid; gap: 1.5rem; }
+.page-head h1 { font-size: clamp(4.5rem, 18vw, 18rem); }
+.page-head p { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.4; max-width: 32ch; }
+ul { list-style: none; margin: 0; padding: 0; }
+.band { padding: var(--space) var(--gutter-r) var(--space) var(--gutter-l); }
+h3 { font: 800 clamp(2rem, 4vw, 3.5rem)/.95 var(--display); font-stretch: 78%; margin: 0 0 .75rem; }
+
+.svc { display: grid; gap: 1.5rem; padding: 3rem var(--gutter-r) 3.5rem var(--gutter-l); border-top: 3px solid var(--ink); }
+.svc:nth-of-type(even) { background: var(--wash); }
+.svc ul { margin-top: 1.5rem; }
+.svc li { padding-block: .6rem; border-top: 1px solid var(--ink); }
+.svc div > p { font-size: 1.25rem; }
+
+.belief h2 { max-width: 14ch; font-size: clamp(3rem, 8vw, 8rem); }
+.principles { display: grid; gap: 3rem; background: var(--wash); }
+.end { padding: var(--space) var(--gutter-r) var(--space) var(--gutter-l); display: grid; gap: 2rem; justify-items: start; }
+.end h2 { font-size: clamp(3.5rem, 10vw, 10rem); }
+.end .btn::before { background: var(--concrete); }
+.end .btn .btn-word { color: var(--ink); }
+.end .btn-end { background: var(--wash); }
+
+/* Form */
+.contact-grid { display: grid; gap: 4rem; padding: 0 var(--gutter-r) var(--space) var(--gutter-l); }
+form { display: grid; gap: 1.75rem; justify-items: start; }
+.field-row { display: grid; gap: .4rem; width: 100%; }
+label { font-weight: 700; }
+input, textarea { width: 100%; font: 400 1.25rem var(--body); color: var(--ink); background: var(--wash); border: 0; border-bottom: 4px solid var(--ink); border-radius: 0; padding: .9rem 1rem; }
+textarea { resize: vertical; }
+input:focus-visible, textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+[aria-invalid="true"] { border-bottom-color: var(--signal); }
+.error { font-weight: 700; max-width: none; }
+.error:not(:empty)::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .5em; background: var(--signal); }
+.trap { position: absolute; left: -9999px; }
+.form-status { font-weight: 700; font-size: 1.25rem; }
+.contact-grid aside h2 { font-size: 2.5rem; margin-bottom: .75rem; }
+
+@media (min-width: 800px) {
+  .svc { grid-template-columns: 1fr 1fr; }
+  .principles { grid-template-columns: repeat(3, 1fr); column-gap: 3rem; }
+  .contact-grid { grid-template-columns: repeat(12, 1fr); }
+  .contact-grid form { grid-column: 1 / 8; }
+  .contact-grid aside { grid-column: 9 / 13; }
+}
